@@ -1,26 +1,35 @@
+import java.util.*;
+
 class Solution {
-    int answer = 0;
-    int[][] dungeons;
-    boolean[] visited;
+    static int n, k, answer;
+    static boolean[] visited;
+    static int[][] dungeons;
     
     public int solution(int k, int[][] dungeons) {
-        // int[][] dungeons = ["최소 필요 피로도", "소모 피로도"] 
-        // k = 현재 피로도
+        answer = 0;
+        n = dungeons.length;
+        visited = new boolean[n];
+        
+        this.k = k;
         this.dungeons = dungeons;
-        this.visited = new boolean[dungeons.length];
         
         dfs(k, 0);
         
         return answer;
     }
     
-    private void dfs(int k, int count) {
-        answer = Math.max(answer, count);
-        if (count == dungeons.length) return;
-        for (int i = 0; i < dungeons.length; i++) {
-            if (!visited[i] && dungeons[i][0] <= k) {
+    private static void dfs (int currentK, int idx) {
+        answer = Math.max(idx, answer);
+        
+        if (idx == n) return;
+        
+        for (int i = 0; i < n; i++) {
+            int requiredK = dungeons[i][0];
+            int consumeK = dungeons[i][1];
+            
+            if (currentK >= requiredK && !visited[i]) {
                 visited[i] = true;
-                dfs(k - dungeons[i][1], count + 1);
+                dfs(currentK - consumeK, idx + 1);
                 visited[i] = false;
             }
         }
