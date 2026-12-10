@@ -1,30 +1,30 @@
 import java.util.*;
 
 class Solution {
-    int[] parent;
-    
-    public int solution(int n, int[][] computers) {        
+    static int[] parent;
+    public int solution(int n, int[][] computers) {
         parent = new int[n];
         for (int i = 0; i < n; i++) parent[i] = i;
         
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                if (computers[i][j] == 1) union(i, j);
+                if (computers[i][j] == 1) {
+                    union(i, j);
+                }
             }
         }
         
         Set<Integer> set = new HashSet<>();
-        for (int p : parent) set.add(find(p));
-        
+        for (int i = 0; i < n; i++) set.add(find(i));
         return set.size();
     }
     
-    private int find(int x) {
-        if (parent[x] == x) return x;
+    private static int find (int x) {
+        if (x == parent[x]) return x;
         return parent[x] = find(parent[x]);
     }
     
-    private void union(int a, int b) {
+    private static void union (int a, int b) {
         a = find(a);
         b = find(b);
         
