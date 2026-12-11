@@ -1,26 +1,26 @@
 import java.util.*;
 
 class Solution {
-    int answer;
-    int[] numbers;
-    int target;
+    static int[] numbers;
+    static int target, answer;
     
     public int solution(int[] numbers, int target) {
-        this.numbers = numbers;
+        answer = 0;
         this.target = target;
+        this.numbers = numbers;
         
         dfs(0, 0);
+        
         return answer;
     }
     
-    public void dfs(int sum, int idx) {
+    private static void dfs (int number, int idx) {
         if (idx == numbers.length) {
-            if (sum == target) answer++;
+            if (number == target) answer++;
             return;
         }
         
-        dfs(sum + numbers[idx], idx + 1);
-        dfs(sum - numbers[idx], idx + 1);
-        
+        dfs(number + numbers[idx], idx + 1);
+        dfs(number - numbers[idx], idx + 1);
     }
 }
